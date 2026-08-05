@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sastigaa | Cyber Security Portfolio</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Courier New", monospace;
+}
+
+body{
+    background:#050505;
+    color:#00ff41;
+    overflow-x:hidden;
+}
+
+/* Matrix Background */
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:-1;
+}
+
+/* Navigation */
+nav{
+    padding:20px;
+    text-align:center;
+    background:#0d1117;
+    border-bottom:1px solid #00ff41;
+}
+
+nav a{
+    color:#00ffff;
+    margin:15px;
+    text-decoration:none;
+}
+
+
+/* Main */
+.container{
+    width:85%;
+    margin:auto;
+    padding:50px 0;
+}
+
+.glow{
+    text-shadow:0 0 10px #00ff41;
+}
+
+h1{
+    font-size:45px;
+}
+
+h2{
+    color:#00ffff;
+    margin-bottom:20px;
+}
+
+
+/* Cards */
+.card{
+    background:#0d1117cc;
+    padding:25px;
+    margin:25px 0;
+    border:1px solid #00ff41;
+    border-radius:10px;
+    box-shadow:0 0 15px #00ff41;
+}
+
+
+.skills span{
+    display:inline-block;
+    padding:10px;
+    margin:8px;
+    border:1px solid #00ffff;
+    color:#00ffff;
+    border-radius:5px;
+}
+
+
+/* Button */
+button{
+    padding:12px 25px;
+    background:#00ff41;
+    border:none;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+button:hover{
+    background:#00ffff;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+
+<nav>
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#contact">Contact</a>
+</nav>
+
+
+<div class="container">
+
+<h1 class="glow">
+> Hello, I'm Sastigaa.R
+</h1>
+
+<h2>
+Cyber Security Student | Ethical Hacker | CTF Enthusiast
+</h2>
+
+
+<div class="card" id="about">
+
+<h2>About Me</h2>
+
+<p>
+I am Sastigaa.R, a Cyber Security student passionate about
+ethical hacking, network security, and digital forensics.
+I enjoy solving CTF challenges and exploring new security
+technologies.
+</p>
+
+<br>
+
+<p>
+DOB : 31-05-2008
+</p>
+
+</div>
+
+
+
+<div class="card" id="skills">
+
+<h2>Technical Skills</h2>
+
+<div class="skills">
+
+<span>Cyber Security</span>
+<span>Ethical Hacking</span>
+<span>Python</span>
+<span>Linux</span>
+<span>Networking</span>
+<span>Web Security</span>
+<span>CTF</span>
+<span>Digital Forensics</span>
+
+</div>
+
+</div>
+
+
+
+<div class="card" id="projects">
+
+<h2>Projects</h2>
+
+<ul>
+
+<li>
+Network Digital Twin for Cyber Attack Simulation
+</li>
+
+<li>
+AI Based Wi-Fi Evil Twin Detection System
+</li>
+
+<li>
+Lightweight Network Simulator
+</li>
+
+</ul>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>Achievements</h2>
+
+<p>
+✔ Cyber Security Certifications<br>
+✔ CTF Practice<br>
+✔ Hackathon Participant<br>
+✔ Technical Event Participation
+</p>
+
+</div>
+
+
+
+<div class="card" id="contact">
+
+<h2>Connect With Me</h2>
+
+<p>
+LinkedIn:
+</p>
+
+<br>
+
+<a href="https://www.linkedin.com/in/sastigaa-rathinasabapathy-8a0149364" target="_blank">
+
+<button>
+Open LinkedIn
+</button>
+
+</a>
+
+</div>
+
+
+</div>
+
+
+<footer>
+<h3 class="glow">
+Access Granted ✔ | Cyber Security Portfolio
+</h3>
+</footer>
+
+
+
+<script>
+
+// Matrix Animation
+
+const canvas=document.getElementById("matrix");
+const ctx=canvas.getContext("2d");
+
+canvas.height=window.innerHeight;
+canvas.width=window.innerWidth;
+
+let letters="01ABCDEFGHIJKLMNOPQRSTUVWXYZ#$%";
+letters=letters.split("");
+
+let fontSize=15;
+let columns=canvas.width/fontSize;
+
+let drops=[];
+
+for(let i=0;i<columns;i++)
+drops[i]=1;
+
+
+function draw(){
+
+ctx.fillStyle="rgba(0,0,0,0.05)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="#00ff41";
+ctx.font=fontSize+"px monospace";
+
+
+for(let i=0;i<drops.length;i++){
+
+let text=letters[Math.floor(Math.random()*letters.length)];
+
+ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+
+
+if(drops[i]*fontSize>canvas.height && Math.random()>0.975)
+drops[i]=0;
+
+drops[i]++;
+
+}
+
+}
+
+setInterval(draw,35);
+
+</script>
+
+
+</body>
+</html>
